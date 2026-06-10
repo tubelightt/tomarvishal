@@ -1,0 +1,103 @@
+---
+import PlanetPage from '../components/PlanetPage.astro';
+import ContentCard from '../components/ContentCard.astro';
+import ComingSoon from '../components/ComingSoon.astro';
+
+const ideas = [
+  {
+    title: 'NitroLearn',
+    description:
+      'Adaptive learning app. Personalised curriculum based on how you actually learn.',
+    status: 'Sketch',
+  },
+  {
+    title: 'Mutual fund SIP + lending hybrid platform',
+    description: 'Invest and borrow against the same pool.',
+    status: 'Thinking',
+  },
+  {
+    title: 'Cold email infrastructure for global remote-first companies',
+    status: 'Shelved',
+  },
+];
+---
+
+<PlanetPage
+  name="UNFINISHED IDEAS"
+  tagline="The graveyard and the nursery at the same time."
+  title="Unfinished Ideas | Vishalverse"
+  description="Sketches, prototypes, and shelved ideas — things Vishal Tomar started but hasn't shipped yet."
+>
+  <section class="unfinished-section" aria-labelledby="unfinished-intro">
+    <h2 id="unfinished-intro" class="unfinished-section__label">Intro</h2>
+    <p class="unfinished-intro">
+      Some of these will ship. Most won't. All of them were real enough to write down.
+    </p>
+  </section>
+
+  <section class="unfinished-section" aria-labelledby="unfinished-ideas">
+    <h2 id="unfinished-ideas" class="unfinished-section__label">Idea Cards</h2>
+    <div class="unfinished-cards grid-2">
+      {
+        ideas.map((idea) => (
+          <ContentCard title={idea.title} description={idea.description} tag={idea.status} />
+        ))
+      }
+    </div>
+    <!-- PHOTO: sketches or wireframes if available -->
+    <div class="unfinished-photo-placeholder" />
+    <ComingSoon topic="more ideas in the pipeline" />
+  </section>
+
+  <section class="unfinished-section" aria-labelledby="unfinished-concepts">
+    <h2 id="unfinished-concepts" class="unfinished-section__label">Concepts I Want to Explore</h2>
+    <ComingSoon topic="things not yet ideas, just directions" />
+  </section>
+
+  <section class="unfinished-section" aria-labelledby="unfinished-six-months">
+    <h2 id="unfinished-six-months" class="unfinished-section__label">
+      If I Had 6 Months and No Bills
+    </h2>
+    <ComingSoon topic="what I'd build if constraints disappeared" />
+  </section>
+</PlanetPage>
+
+<style>
+  .unfinished-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .unfinished-section + .unfinished-section {
+    margin-top: 3rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--muted);
+  }
+
+  .unfinished-section__label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .unfinished-intro {
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .unfinished-photo-placeholder {
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--muted);
+    background: var(--surface);
+    background-image: linear-gradient(
+      145deg,
+      var(--surface) 0%,
+      color-mix(in srgb, var(--muted) 35%, var(--surface)) 100%
+    );
+  }
+</style>

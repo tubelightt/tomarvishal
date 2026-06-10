@@ -1,0 +1,20 @@
+---
+import HiddenNote from '../../layouts/HiddenNote.astro';
+import ComingSoon from '../../components/ComingSoon.astro';
+
+const categories = ['tools', 'articles', 'rabbit holes', 'people worth following'];
+---
+
+<HiddenNote
+  title="Things worth bookmarking"
+  description="Vishal Tomar's private bookmark list — tools, articles, rabbit holes, and people."
+>
+  {
+    categories.map((topic) => (
+      <section class="hidden-section">
+        <h2 class="hidden-section__label">{topic}</h2>
+        <ComingSoon topic={topic} />
+      </section>
+    ))
+  }
+</HiddenNote>

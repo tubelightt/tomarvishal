@@ -1,0 +1,176 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+}
+
+const { title, description, ogImage = '/assets/og-image.png' } = Astro.props;
+
+const siteUrl = 'https://tomarvishal.dpdns.org';
+const canonicalURL = new URL(Astro.url.pathname, siteUrl);
+const ogImageUrl = new URL(ogImage, siteUrl).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:url" content={canonicalURL.href} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalURL.href} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Epilogue:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+    <script is:inline>
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('reduce-motion');
+      }
+    </script>
+    <script is:inline>
+      console.log(
+        "You opened the console. Respect. If you're a developer and want to talk: [email placeholder]"
+      );
+    </script>
+  </head>
+  <body>
+    <Nav />
+    <slot />
+    <div id="konami-overlay" class="konami-overlay" hidden>
+      <p class="konami-overlay__text">
+        You found a hidden frequency.
+        <a href="/hidden/operating-system">/hidden/operating-system</a>
+      </p>
+    </div>
+  </body>
+</html>
+
+<style is:global>
+  .konami-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: color-mix(in srgb, #0a0a0f 92%, transparent);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+  }
+
+  .konami-overlay.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .konami-overlay__text {
+    max-width: 28rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.7;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    text-align: center;
+  }
+
+  .konami-overlay__text a {
+    display: block;
+    margin-top: 0.75rem;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .konami-overlay__text a:hover {
+    text-decoration: underline;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes konami-fade {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+  }
+</style>
+
+<script>
+  const KONAMI_SEQUENCE = [
+    'ArrowUp',
+    'ArrowUp',
+    'ArrowDown',
+    'ArrowDown',
+    'ArrowLeft',
+    'ArrowRight',
+    'ArrowLeft',
+    'ArrowRight',
+    'b',
+    'a',
+  ];
+
+  let konamiIndex = 0;
+  let konamiTimer: ReturnType<typeof setTimeout> | undefined;
+
+  function showKonamiOverlay() {
+    const overlay = document.getElementById('konami-overlay');
+    if (!overlay) return;
+
+    overlay.hidden = false;
+    requestAnimationFrame(() => {
+      overlay.classList.add('is-visible');
+    });
+
+    clearTimeout(konamiTimer);
+    konamiTimer = setTimeout(() => {
+      overlay.classList.remove('is-visible');
+      setTimeout(() => {
+        overlay.hidden = true;
+      }, 600);
+    }, 4000);
+  }
+
+  function initKonamiCode() {
+    if (document.documentElement.dataset.konamiInit) return;
+    document.documentElement.dataset.konamiInit = 'true';
+
+    document.addEventListener('keydown', (event) => {
+      const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+
+      if (key === KONAMI_SEQUENCE[konamiIndex]) {
+        konamiIndex += 1;
+
+        if (konamiIndex === KONAMI_SEQUENCE.length) {
+          konamiIndex = 0;
+          showKonamiOverlay();
+        }
+      } else {
+        konamiIndex = key === KONAMI_SEQUENCE[0] ? 1 : 0;
+      }
+    });
+  }
+
+  initKonamiCode();
+  document.addEventListener('astro:page-load', initKonamiCode);
+</script>

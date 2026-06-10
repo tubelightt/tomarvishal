@@ -1,0 +1,100 @@
+---
+import PlanetPage from '../components/PlanetPage.astro';
+import ContentCard from '../components/ContentCard.astro';
+import ComingSoon from '../components/ComingSoon.astro';
+
+const mentalModels = [
+  {
+    title: 'First principles',
+    description: 'Strip the assumption, find the base truth.',
+  },
+  {
+    title: 'Beachhead market',
+    description: 'Own one corner completely before expanding.',
+  },
+  {
+    title: 'Reversible vs irreversible decisions',
+    description: 'Most decisions are reversible.',
+  },
+];
+---
+
+<PlanetPage
+  name="INSIDE MY HEAD"
+  tagline="How Vishal actually thinks — not polished takes, raw ones."
+  title="Inside My Head | Vishalverse"
+  description="Unfiltered opinions, mental models, open questions, and observations from Vishal Tomar."
+>
+  <p class="imh-intro">This is the unedited version.</p>
+
+  <section class="imh-section" aria-labelledby="imh-opinions">
+    <h2 id="imh-opinions" class="imh-section__label">Opinions</h2>
+    <!-- will populate with 5-10 short opinion cards -->
+    <ComingSoon topic="strong opinions, loosely held" />
+  </section>
+
+  <section class="imh-section" aria-labelledby="imh-models">
+    <h2 id="imh-models" class="imh-section__label">Mental Models I Use</h2>
+    <div class="imh-cards">
+      {
+        mentalModels.map((model) => (
+          <ContentCard title={model.title} description={model.description} tag="Model" />
+        ))
+      }
+    </div>
+    <ComingSoon topic="more models being written up" />
+  </section>
+
+  <section class="imh-section" aria-labelledby="imh-questions">
+    <h2 id="imh-questions" class="imh-section__label">Questions I Don't Have Answers To</h2>
+    <ComingSoon topic="open questions Vishal sits with" />
+  </section>
+
+  <section class="imh-section" aria-labelledby="imh-observations">
+    <h2 id="imh-observations" class="imh-section__label">Observations</h2>
+    <ComingSoon topic="things noticed, patterns seen, small truths" />
+  </section>
+
+  <section class="imh-section" aria-labelledby="imh-notes">
+    <h2 id="imh-notes" class="imh-section__label">Notes</h2>
+    <!-- future: link to /hidden/operating-system -->
+    <ComingSoon topic="longer-form thinking notes" />
+  </section>
+</PlanetPage>
+
+<style>
+  .imh-intro {
+    margin-bottom: 2.5rem;
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .imh-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .imh-section + .imh-section {
+    margin-top: 3rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--muted);
+  }
+
+  .imh-section__label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .imh-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+</style>

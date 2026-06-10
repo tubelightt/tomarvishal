@@ -1,11 +1,73 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BigBang from '../components/BigBang.astro';
+import EasterEggStars from '../components/EasterEggStars.astro';
+import SolarSystem from '../components/SolarSystem.astro';
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout
+  title="Vishalverse — Vishal Tomar's personal universe"
+  description="The personal universe of Vishal Tomar — thoughts, work, rabbit holes, and transmissions."
+>
+  <main class="homepage">
+    <EasterEggStars />
+    <BigBang />
+    <SolarSystem />
+  </main>
+</BaseLayout>
+
+<style>
+  .homepage {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+</style>
+
+<script>
+  const INTRO_DURATION = 4000;
+
+  function prefersReducedMotion() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function initHomepage() {
+    const bigBang = document.getElementById('big-bang');
+    const solarSystem = document.getElementById('solar-system');
+    const btnExplore = document.getElementById('btn-explore');
+    const btnSkip = document.getElementById('btn-skip');
+
+    if (!bigBang || !solarSystem) return;
+
+    let transitioned = false;
+    let autoTimer: ReturnType<typeof setTimeout>;
+
+    function showSolarSystem(immediate = false) {
+      if (transitioned) return;
+      transitioned = true;
+      clearTimeout(autoTimer);
+
+      if (immediate) {
+        bigBang.classList.add('is-hidden', 'is-skipped');
+      } else {
+        bigBang.classList.add('is-hidden');
+      }
+
+      solarSystem.classList.add('is-visible');
+    }
+
+    if (prefersReducedMotion() || document.documentElement.classList.contains('reduce-motion')) {
+      showSolarSystem(true);
+      return;
+    }
+
+    btnExplore?.addEventListener('click', () => showSolarSystem());
+    btnSkip?.addEventListener('click', () => showSolarSystem(true));
+
+    autoTimer = setTimeout(() => showSolarSystem(), INTRO_DURATION);
+  }
+
+  initHomepage();
+  document.addEventListener('astro:page-load', initHomepage);
+</script>

@@ -1,0 +1,71 @@
+---
+import HiddenNote from '../../layouts/HiddenNote.astro';
+import ComingSoon from '../../components/ComingSoon.astro';
+
+const sections = [
+  'currently working on',
+  'reading',
+  'thinking about',
+  'not doing',
+];
+---
+
+<HiddenNote
+  title="What I'm doing now"
+  subtitle="Updated whenever I remember to."
+  description="What Vishal Tomar is working on, reading, and thinking about right now."
+>
+  {
+    sections.map((topic) => (
+      <section class="hidden-section">
+        <h2 class="hidden-section__label">{topic}</h2>
+        <ComingSoon topic={topic} />
+      </section>
+    ))
+  }
+
+  <p id="found-toast" class="found-toast">Not many people find this page.</p>
+</HiddenNote>
+
+<style>
+  .found-toast {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    z-index: 300;
+    padding: 0.625rem 1rem;
+    border: 1px solid var(--muted);
+    background: var(--surface);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    opacity: 0;
+    transform: translateX(-50%) translateY(0.5rem);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    pointer-events: none;
+  }
+
+  .found-toast.is-visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+
+<script>
+  function initFoundToast() {
+    const toast = document.getElementById('found-toast');
+    if (!toast) return;
+
+    requestAnimationFrame(() => {
+      toast.classList.add('is-visible');
+    });
+
+    setTimeout(() => {
+      toast.classList.remove('is-visible');
+    }, 4000);
+  }
+
+  initFoundToast();
+  document.addEventListener('astro:page-load', initFoundToast);
+</script>

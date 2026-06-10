@@ -1,0 +1,82 @@
+---
+import PlanetPage from '../components/PlanetPage.astro';
+import ContentCard from '../components/ContentCard.astro';
+import ComingSoon from '../components/ComingSoon.astro';
+
+const rabbitHoles = [
+  {
+    title: 'AI & LLMs',
+    description: "How they actually work, what they're bad at, where they're going.",
+    tag: 'Active',
+  },
+  {
+    title: 'Behavioral Finance',
+    description: 'Why people make irrational money decisions, reliably.',
+    tag: 'Foundational',
+  },
+  {
+    title: 'Startup Anatomy',
+    description: 'What makes zero-to-one different from one-to-ten.',
+    tag: 'Active',
+  },
+  {
+    title: 'History of Money',
+    description: 'From cowrie shells to stablecoins.',
+    tag: 'Dormant',
+  },
+  {
+    title: 'Human Psychology',
+    description: 'Biases, heuristics, identity. The operating system under decisions.',
+    tag: 'Foundational',
+  },
+  {
+    title: 'Indian Fintech',
+    description: 'The infrastructure, the gaps, the opportunity.',
+    tag: 'Active',
+  },
+];
+---
+
+<PlanetPage
+  name="RABBIT HOLES"
+  tagline="Things that swallowed my attention for weeks or months."
+  title="Rabbit Holes | Vishalverse"
+  description="Deep dives and obsessions — AI, behavioral finance, startups, money, psychology, and Indian fintech."
+>
+  <p class="rabbit-holes__intro">These aren't interests. They're black holes.</p>
+
+  <div class="rabbit-holes__grid grid-2">
+    {
+      rabbitHoles.map((hole) => (
+        <ContentCard title={hole.title} description={hole.description} tag={hole.tag} />
+      ))
+    }
+
+    <div class="rabbit-holes__slot" aria-hidden="true" />
+    <div class="rabbit-holes__slot" aria-hidden="true" />
+    <div class="rabbit-holes__slot" aria-hidden="true" />
+  </div>
+
+  <ComingSoon topic="more rabbit holes being documented" />
+</PlanetPage>
+
+<style>
+  .rabbit-holes__intro {
+    margin-bottom: 2rem;
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .rabbit-holes__grid {
+    margin-bottom: 1.5rem;
+  }
+
+  .rabbit-holes__slot {
+    min-height: 6.5rem;
+    border: 1px dashed var(--muted);
+    background: color-mix(in srgb, var(--surface) 80%, transparent);
+  }
+</style>

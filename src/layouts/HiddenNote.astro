@@ -1,0 +1,107 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  description?: string;
+}
+
+const { title, subtitle, description } = Astro.props;
+const pageTitle = `${title} | Vishalverse`;
+const pageDescription = description ?? subtitle ?? title;
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <main class="hidden-note">
+    <nav aria-label="Back">
+      <a class="hidden-note__back" href="/">← back to universe</a>
+    </nav>
+    <header class="hidden-note__header">
+      <h1 class="hidden-note__title">{title}</h1>
+      {subtitle && <p class="hidden-note__subtitle">{subtitle}</p>}
+    </header>
+    <div class="hidden-note__body">
+      <slot />
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .hidden-note {
+    width: min(100%, 34rem);
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  .hidden-note__back {
+    display: inline-block;
+    margin-bottom: 2.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .hidden-note__back:hover {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .hidden-note__header {
+    margin-bottom: 2rem;
+  }
+
+  .hidden-note__title {
+    font-family: var(--font-body);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--text);
+  }
+
+  .hidden-note__subtitle {
+    margin-top: 0.5rem;
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .hidden-note__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .hidden-note__body :global(.hidden-section) {
+    padding-top: 1.75rem;
+    margin-top: 1.75rem;
+    border-top: 1px solid color-mix(in srgb, var(--muted) 50%, transparent);
+  }
+
+  .hidden-note__body :global(.hidden-section:first-child) {
+    padding-top: 0;
+    margin-top: 0;
+    border-top: none;
+  }
+
+  .hidden-note__body :global(.hidden-section__label) {
+    margin-bottom: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+
+  .hidden-note__body :global(.coming-soon) {
+    padding: 0.875rem 1rem;
+    font-size: 0.8125rem;
+    text-align: left;
+    text-transform: none;
+    letter-spacing: 0.02em;
+  }
+</style>

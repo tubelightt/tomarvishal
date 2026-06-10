@@ -1,0 +1,101 @@
+---
+import PlanetPage from '../components/PlanetPage.astro';
+import ContentCard from '../components/ContentCard.astro';
+import ComingSoon from '../components/ComingSoon.astro';
+
+const mistakes = [
+  {
+    title: 'Optimising the pitch before validating the problem.',
+    cost: 'Time',
+    lesson: "The deck doesn't matter if nobody wants the thing.",
+  },
+  {
+    title: 'Staying in a role past the point of learning.',
+    cost: 'Time + Pain',
+    lesson: 'Exit cost is lower than you think. Staying cost is higher.',
+  },
+];
+---
+
+<PlanetPage
+  name="MISTAKES"
+  tagline="The actual cost of being wrong — in time, money, and pain."
+  title="Mistakes | Vishalverse"
+  description="Honest failures and wrong assumptions from Vishal Tomar — what they cost and what they taught."
+>
+  <p class="mistakes-intro">
+    These aren't humblebrag failures. These are the ones that actually cost something.
+  </p>
+
+  <section class="mistakes-section" aria-labelledby="mistakes-cards">
+    <h2 id="mistakes-cards" class="mistakes-section__label">Mistake Cards</h2>
+    <div class="mistakes-cards">
+      {
+        mistakes.map((mistake) => (
+          <ContentCard
+            title={mistake.title}
+            tag={`Cost · ${mistake.cost}`}
+            description={mistake.lesson}
+          />
+        ))
+      }
+    </div>
+    <ComingSoon topic="more honest failure documentation" />
+  </section>
+
+  <section class="mistakes-section" aria-labelledby="mistakes-assumptions">
+    <h2 id="mistakes-assumptions" class="mistakes-section__label">Wrong Assumptions</h2>
+    <ComingSoon topic="things I was confidently wrong about" />
+  </section>
+
+  <section class="mistakes-section" aria-labelledby="mistakes-cost">
+    <h2 id="mistakes-cost" class="mistakes-section__label">What It Cost Me</h2>
+    <!-- link to /hidden/failure-log eventually -->
+    <ComingSoon topic="full failure log" />
+  </section>
+</PlanetPage>
+
+<style>
+  .mistakes-intro {
+    margin-bottom: 2.5rem;
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .mistakes-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .mistakes-section + .mistakes-section {
+    margin-top: 3rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--muted);
+  }
+
+  .mistakes-section__label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .mistakes-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .mistakes-cards :global(.content-card__description)::before {
+    content: 'Lesson · ';
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+</style>

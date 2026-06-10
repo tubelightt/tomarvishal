@@ -1,0 +1,43 @@
+---
+---
+
+<nav class="nav" aria-label="Site">
+  <a class="nav__logo" href="/">VISHALVERSE</a>
+</nav>
+
+<style>
+  .nav {
+    position: relative;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .nav {
+      padding: 1.25rem 1.5rem;
+    }
+  }
+
+  .nav__logo {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    letter-spacing: 0.14em;
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  @media (min-width: 768px) {
+    .nav__logo {
+      font-size: 1.25rem;
+    }
+  }
+
+  .nav__logo:hover {
+    color: var(--accent);
+    text-decoration: none;
+  }
+</style>

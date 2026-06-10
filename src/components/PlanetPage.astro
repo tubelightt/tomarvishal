@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ComingSoon from './ComingSoon.astro';
+
+interface Props {
+  name: string;
+  tagline: string;
+  title?: string;
+  description?: string;
+  comingSoonTopic?: string;
+}
+
+const { name, tagline, title, description, comingSoonTopic } = Astro.props;
+
+const pageTitle = title ?? `${name} | Vishalverse`;
+const pageDescription = description ?? tagline;
+const hasContent = Astro.slots.has('default');
+const hasHero = Astro.slots.has('hero');
+const topic = comingSoonTopic ?? name;
+
+const stars = Array.from({ length: 36 }, (_, i) => ({
+  top: `${((i * 13 + 5) * 7) % 98 + 1}%`,
+  left: `${((i * 19 + 3) * 5) % 97 + 1}%`,
+  size: i % 5 === 0 ? '2px' : '1px',
+  brightness: 0.2 + (i % 4) * 0.1,
+  delay: `${(i % 8) * 0.7}s`,
+}));
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <main class="planet-page">
+    <div class="planet-page__stars" aria-hidden="true">
+      {
+        stars.map((star) => (
+          <span
+            class="planet-page__star"
+            style={`top: ${star.top}; left: ${star.left}; width: ${star.size}; height: ${star.size}; --brightness: ${star.brightness}; --delay: ${star.delay}`}
+          />
+        ))
+      }
+    </div>
+
+    <div class="planet-page__inner">
+      <nav class="planet-page__nav" aria-label="Back">
+        <a class="planet-page__back" href="/">← Universe</a>
+      </nav>
+
+      <header class="planet-page__header">
+        <h1 class="planet-page__name">{name}</h1>
+        <p class="planet-page__tagline">{tagline}</p>
+      </header>
+
+      {
+        hasHero && (
+          <figure class="planet-page__hero">
+            <!-- PHOTO: planet hero image — use OptimizedImage with alt, width, height, loading="lazy" -->
+            <slot name="hero" />
+          </figure>
+        )
+      }
+
+      <div class="planet-page__content">
+        {hasContent ? <slot /> : <ComingSoon topic={topic} />}
+      </div>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .planet-page {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  .planet-page__stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .planet-page__star {
+    position: absolute;
+    border-radius: 50%;
+    background: #f5f0e8;
+    opacity: var(--brightness);
+    animation-delay: var(--delay);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .planet-page__star {
+      animation: star-twinkle 4s ease-in-out infinite;
+    }
+
+    @keyframes star-twinkle {
+      0%,
+      100% {
+        opacity: var(--brightness);
+      }
+      50% {
+        opacity: calc(var(--brightness) + 0.25);
+      }
+    }
+  }
+
+  .planet-page__inner {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 48rem);
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 4rem;
+  }
+
+  @media (min-width: 768px) {
+    .planet-page__inner {
+      padding: 2rem 1.5rem 4rem;
+    }
+  }
+
+  .planet-page__back {
+    display: inline-block;
+    margin-bottom: 2.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .planet-page__back:hover {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .planet-page__header {
+    margin-bottom: 2.5rem;
+  }
+
+  .planet-page__name {
+    margin-bottom: 0.75rem;
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 10vw, 4.5rem);
+    letter-spacing: 0.08em;
+    line-height: 1;
+    color: #f5c542;
+  }
+
+  .planet-page__tagline {
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .planet-page__hero {
+    margin-bottom: 2.5rem;
+    border: 1px solid var(--muted);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .planet-page__hero :global(img) {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .planet-page__content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .planet-page__content :global(.coming-soon) {
+    margin-top: 1rem;
+  }
+
+  .planet-page__content :global(.grid-2),
+  .planet-page__content :global(.me-values),
+  .planet-page__content :global(.recs-grid),
+  .planet-page__content :global(.rabbit-holes__grid),
+  .planet-page__content :global(.unfinished-cards),
+  .planet-page__content :global(.work-subcards) {
+    grid-template-columns: 1fr;
+  }
+
+  .planet-page__content :global(.me-photos) {
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 768px) {
+    .planet-page__content :global(.grid-2),
+    .planet-page__content :global(.me-values),
+    .planet-page__content :global(.recs-grid),
+    .planet-page__content :global(.rabbit-holes__grid),
+    .planet-page__content :global(.unfinished-cards),
+    .planet-page__content :global(.work-subcards) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .planet-page__content :global(.me-photos) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

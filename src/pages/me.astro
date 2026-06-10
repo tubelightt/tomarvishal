@@ -1,0 +1,175 @@
+---
+import PlanetPage from '../components/PlanetPage.astro';
+import ContentCard from '../components/ContentCard.astro';
+import ComingSoon from '../components/ComingSoon.astro';
+import Timeline from '../components/Timeline.astro';
+
+const timelineEvents = [
+  { year: '2019', title: 'Started B.Sc. Science' },
+  { year: '2022', title: 'Joined PGDM at IMT Nagpur (Finance + Marketing)' },
+  { year: '2023', title: 'Internship at Nippon India Mutual Funds' },
+  { year: '2023', title: 'Internship at Netro.io' },
+  { year: '2024', title: 'Equity Research at KRG Consultants' },
+  {
+    year: 'Nov 2025',
+    title: 'Joined NitroCommerce founding team, built NitroCapital from scratch',
+  },
+  { year: 'Apr 2026', title: 'Moved to Gurugram, active job search' },
+];
+
+const values = [
+  {
+    title: 'Clarity over cleverness',
+    description: 'Say what you mean. Make the complex understandable.',
+  },
+  {
+    title: 'Build before you theorize',
+    description: 'Ship something real, then refine the thinking.',
+  },
+  {
+    title: 'Curiosity is the strategy',
+    description: 'Follow the questions that refuse to leave you alone.',
+  },
+  {
+    title: 'Own the outcome',
+    description: 'Take responsibility end to end — especially when it is hard.',
+  },
+];
+
+---
+
+<PlanetPage
+  name="ME"
+  tagline="The origin story — who Vishal is and how he got here."
+  title="Me | Vishalverse"
+  description="Vishal Tomar — from finance to product, currently figuring out what's next."
+>
+  <section class="me-section" aria-labelledby="me-intro">
+    <h2 id="me-intro" class="me-section__label">Intro</h2>
+    <div class="me-intro">
+      <!-- PHOTO: profile photo of Vishal -->
+      <div class="me-intro__photo" aria-hidden="true" />
+      <p class="me-intro__text">
+        Vishal Tomar. Started in finance, ended up building products. Currently figuring out
+        what's next.
+      </p>
+    </div>
+  </section>
+
+  <section class="me-section" aria-labelledby="me-story">
+    <h2 id="me-story" class="me-section__label">Story</h2>
+    <Timeline events={timelineEvents} />
+    <!-- PHOTO: timeline photo 1 — optional milestone snapshot -->
+    <!-- PHOTO: timeline photo 2 — optional milestone snapshot -->
+  </section>
+
+  <section class="me-section" aria-labelledby="me-values">
+    <h2 id="me-values" class="me-section__label">Values</h2>
+    <div class="me-values grid-2">
+      {
+        values.map((value) => (
+          <ContentCard title={value.title} description={value.description} tag="Value" />
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="me-section" aria-labelledby="me-now">
+    <h2 id="me-now" class="me-section__label">What I'm Doing Now</h2>
+    <!-- Will link to /hidden/now eventually -->
+    <ComingSoon topic="current focus, habits, what I'm reading" />
+  </section>
+
+  <section class="me-section" aria-labelledby="me-facts">
+    <h2 id="me-facts" class="me-section__label">Random Facts</h2>
+    <ComingSoon topic="random facts about Vishal" />
+  </section>
+
+  <section class="me-section" aria-labelledby="me-photos">
+    <h2 id="me-photos" class="me-section__label">Photos</h2>
+    <div class="me-photos grid-3">
+      <!-- PHOTO: Vishal at work or campus -->
+      <div class="me-photos__slot" />
+      <!-- PHOTO: Travel or city moment -->
+      <div class="me-photos__slot" />
+      <!-- PHOTO: With friends or team -->
+      <div class="me-photos__slot" />
+      <!-- PHOTO: Speaking or presenting -->
+      <div class="me-photos__slot" />
+      <!-- PHOTO: Side project or build in progress -->
+      <div class="me-photos__slot" />
+      <!-- PHOTO: Candid everyday shot -->
+      <div class="me-photos__slot" />
+    </div>
+  </section>
+</PlanetPage>
+
+<style>
+  .me-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .me-section + .me-section {
+    margin-top: 3rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--muted);
+  }
+
+  .me-section__label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .me-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    text-align: center;
+  }
+
+  @media (min-width: 768px) {
+    .me-intro {
+      flex-direction: row;
+      align-items: flex-start;
+      text-align: left;
+    }
+  }
+
+  .me-intro__photo {
+    flex-shrink: 0;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 2px solid var(--muted);
+    background: var(--surface);
+    background-image: linear-gradient(
+      135deg,
+      var(--surface) 0%,
+      color-mix(in srgb, var(--muted) 40%, var(--surface)) 100%
+    );
+  }
+
+  .me-intro__text {
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .me-photos__slot {
+    aspect-ratio: 1;
+    border: 1px solid var(--muted);
+    background: var(--surface);
+    background-image: linear-gradient(
+      145deg,
+      var(--surface) 0%,
+      color-mix(in srgb, var(--muted) 35%, var(--surface)) 100%
+    );
+  }
+</style>

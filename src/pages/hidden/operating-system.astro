@@ -1,0 +1,26 @@
+---
+import HiddenNote from '../../layouts/HiddenNote.astro';
+import ComingSoon from '../../components/ComingSoon.astro';
+
+const sections = [
+  'principles',
+  'morning',
+  'how I make decisions',
+  'what I optimise for',
+];
+---
+
+<HiddenNote
+  title="My operating system"
+  subtitle="How I actually work."
+  description="Vishal Tomar's personal operating system — principles, routines, and decision-making."
+>
+  {
+    sections.map((topic) => (
+      <section class="hidden-section">
+        <h2 class="hidden-section__label">{topic}</h2>
+        <ComingSoon topic={topic} />
+      </section>
+    ))
+  }
+</HiddenNote>

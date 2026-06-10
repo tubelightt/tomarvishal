@@ -1,0 +1,139 @@
+---
+const stars = Array.from({ length: 32 }, (_, i) => ({
+  top: `${((i * 19 + 9) * 6) % 94 + 3}%`,
+  left: `${((i * 29 + 5) * 4) % 93 + 3}%`,
+  size: i % 5 === 0 ? '2px' : '1.5px',
+  delay: `${(i % 6) * 0.5}s`,
+}));
+---
+
+<div class="easter-stars" aria-hidden="true">
+  {
+    stars.map((star) => (
+      <button
+        type="button"
+        class="easter-stars__star"
+        data-easter-star
+        style={`top: ${star.top}; left: ${star.left}; width: ${star.size}; height: ${star.size}; --delay: ${star.delay}`}
+        aria-label="Star"
+      />
+    ))
+  }
+</div>
+
+<p id="star-quote" class="easter-stars__quote" hidden />
+
+<style>
+  .easter-stars {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .easter-stars__star {
+    position: absolute;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #f5f0e8;
+    opacity: 0.35;
+    cursor: pointer;
+    pointer-events: auto;
+    animation-delay: var(--delay);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .easter-stars__star {
+      animation: easter-star-twinkle 3s ease-in-out infinite;
+    }
+
+    .easter-stars__star:hover {
+      opacity: 0.9;
+      transform: scale(1.4);
+    }
+
+    @keyframes easter-star-twinkle {
+      0%,
+      100% {
+        opacity: 0.25;
+      }
+      50% {
+        opacity: 0.55;
+      }
+    }
+  }
+
+  .easter-stars__quote {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    z-index: 210;
+    max-width: 24rem;
+    padding: 0 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    text-align: center;
+    opacity: 0;
+    transform: translateX(-50%) translateY(0.5rem);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    pointer-events: none;
+  }
+
+  .easter-stars__quote.is-visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+
+<script>
+  const STAR_QUOTES = [
+    'Most good ideas start as bad first drafts.',
+    'The map is not the territory. The deck is not the product.',
+    'Curiosity compounds faster than credentials.',
+    'You learn more from one shipped thing than ten planned ones.',
+    'Empty space is where the interesting signals live.',
+  ];
+
+  let quoteTimer: ReturnType<typeof setTimeout> | undefined;
+
+  function showStarQuote() {
+    const quoteEl = document.getElementById('star-quote');
+    if (!quoteEl) return;
+
+    const quote = STAR_QUOTES[Math.floor(Math.random() * STAR_QUOTES.length)];
+    quoteEl.textContent = quote;
+    quoteEl.hidden = false;
+
+    requestAnimationFrame(() => {
+      quoteEl.classList.add('is-visible');
+    });
+
+    clearTimeout(quoteTimer);
+    quoteTimer = setTimeout(() => {
+      quoteEl.classList.remove('is-visible');
+      setTimeout(() => {
+        quoteEl.hidden = true;
+      }, 400);
+    }, 3000);
+  }
+
+  function initEasterEggStars() {
+    if (document.documentElement.dataset.easterStarsInit) return;
+    document.documentElement.dataset.easterStarsInit = 'true';
+
+    document.addEventListener('click', (event) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest('[data-easter-star]')) {
+        showStarQuote();
+      }
+    });
+  }
+
+  initEasterEggStars();
+  document.addEventListener('astro:page-load', initEasterEggStars);
+</script>

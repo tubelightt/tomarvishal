@@ -1,0 +1,149 @@
+---
+interface Props {
+  name: string;
+  href: string;
+  radius: number;
+  duration: number;
+  delay: number;
+  color: string;
+}
+
+const { name, href, radius, duration, delay, color } = Astro.props;
+---
+
+<a
+  href={href}
+  class="planet"
+  style={`--radius: ${radius}px; --duration: ${duration}s; --delay: ${delay}s; --color: ${color}`}
+>
+  <span class="planet-orbit">
+    <span class="planet-body"></span>
+  </span>
+  <span class="planet-name">{name}</span>
+</a>
+
+<style>
+  .planet {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(var(--radius) * 2);
+    height: calc(var(--radius) * 2);
+    margin-top: calc(var(--radius) * -1);
+    margin-left: calc(var(--radius) * -1);
+    text-decoration: none;
+    color: var(--text);
+    animation-delay: var(--delay);
+    pointer-events: auto;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .planet {
+      animation: orbit var(--duration) linear infinite;
+    }
+  }
+
+  .planet:hover {
+    text-decoration: none;
+  }
+
+  .planet-orbit {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translateX(-50%);
+    animation-delay: var(--delay);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .planet-orbit {
+      animation: counter-orbit var(--duration) linear infinite;
+    }
+  }
+
+  .planet-body {
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background: var(--color);
+    box-shadow: 0 0 0 transparent;
+    transition: box-shadow 0.3s ease;
+  }
+
+  .planet:hover .planet-body {
+    box-shadow: 0 0 1rem color-mix(in srgb, var(--color) 70%, white);
+  }
+
+  .planet-name {
+    margin-top: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .planet:hover .planet-name,
+  .planet:focus-visible .planet-name {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes orbit {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes counter-orbit {
+      from {
+        transform: translateX(-50%) rotate(0deg);
+      }
+      to {
+        transform: translateX(-50%) rotate(-360deg);
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    .planet {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.875rem 1rem;
+      border: 1px solid var(--muted);
+      background: var(--surface);
+      animation: none;
+    }
+
+    .planet-orbit {
+      position: static;
+      transform: none;
+      animation: none;
+    }
+
+    .planet-body {
+      width: 0.75rem;
+      height: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .planet-name {
+      opacity: 1;
+      margin-top: 0;
+      font-size: 0.75rem;
+    }
+  }
+</style>

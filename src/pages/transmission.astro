@@ -1,0 +1,269 @@
+---
+import PlanetPage from '../components/PlanetPage.astro';
+import TagCloud from '../components/TagCloud.astro';
+
+const openToTags = [
+  'APM / PM roles',
+  'Growth / GTM',
+  "Founder's Office",
+  'Zero-to-one startups',
+  'Fintech',
+  'MarTech',
+];
+---
+
+<PlanetPage
+  name="TRANSMISSION CENTER"
+  tagline="Not contact me — send a signal into the universe."
+  title="Transmission Center | Vishalverse"
+  description="Reach Vishal Tomar — send a signal, connect on LinkedIn, or see what he's open to."
+>
+  <p class="transmission-intro">
+    You found the transmission center. If something here resonated, say so.
+  </p>
+
+  <section class="transmission-section" aria-labelledby="transmission-form-heading">
+    <h2 id="transmission-form-heading" class="transmission-section__label">Contact Form</h2>
+
+    <!-- Replace YOURCODE with your Formspree form ID -->
+    <form
+      id="transmission-form"
+      class="transmission-form"
+      action="https://formspree.io/f/YOURCODE"
+      method="POST"
+    >
+      <div class="transmission-form__field">
+        <label class="transmission-form__label" for="name">Name</label>
+        <input
+          class="transmission-form__input"
+          type="text"
+          id="name"
+          name="name"
+          required
+          autocomplete="name"
+        />
+      </div>
+
+      <div class="transmission-form__field">
+        <label class="transmission-form__label" for="signal-type">Signal type</label>
+        <select class="transmission-form__select" id="signal-type" name="signal_type" required>
+          <option value="" disabled selected>Select a signal type</option>
+          <option value="Just saying hi">Just saying hi</option>
+          <option value="I want to work with you">I want to work with you</option>
+          <option value="I have a question">I have a question</option>
+          <option value="I found an easter egg">I found an easter egg</option>
+        </select>
+      </div>
+
+      <div class="transmission-form__field">
+        <label class="transmission-form__label" for="message">Message</label>
+        <textarea
+          class="transmission-form__textarea"
+          id="message"
+          name="message"
+          rows="5"
+          required
+        />
+      </div>
+
+      <button class="transmission-form__submit" type="submit">Send Transmission</button>
+    </form>
+
+    <p id="transmission-confirmation" class="transmission-confirmation" hidden>
+      Signal received. Vishal will respond when he surfaces.
+    </p>
+  </section>
+
+  <section class="transmission-section" aria-labelledby="transmission-direct">
+    <h2 id="transmission-direct" class="transmission-section__label">Direct Signals</h2>
+    <nav class="transmission-signals" aria-label="Direct contact links">
+      <a
+        class="transmission-signals__link"
+        href="https://www.linkedin.com/in/vishal-tomar000/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        LinkedIn
+      </a>
+      <!-- add your email here -->
+    </nav>
+  </section>
+
+  <section class="transmission-section" aria-labelledby="transmission-open">
+    <h2 id="transmission-open" class="transmission-section__label">Currently Open To</h2>
+    <TagCloud tags={openToTags} />
+  </section>
+</PlanetPage>
+
+<style>
+  .transmission-intro {
+    margin-bottom: 2.5rem;
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .transmission-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .transmission-section + .transmission-section {
+    margin-top: 3rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--muted);
+  }
+
+  .transmission-section__label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .transmission-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    border: 1px solid var(--muted);
+    background: var(--surface);
+  }
+
+  .transmission-form__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .transmission-form__label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .transmission-form__input,
+  .transmission-form__select,
+  .transmission-form__textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--muted);
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    transition: border-color 0.2s ease;
+  }
+
+  .transmission-form__input:focus,
+  .transmission-form__select:focus,
+  .transmission-form__textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .transmission-form__textarea {
+    resize: vertical;
+    min-height: 8rem;
+  }
+
+  .transmission-form__submit {
+    align-self: flex-start;
+    cursor: pointer;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    padding: 0.75rem 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #0a0a0f;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .transmission-form__submit:hover {
+    background: #ffe07a;
+    border-color: #ffe07a;
+  }
+
+  .transmission-form__submit:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  .transmission-confirmation {
+    padding: 1.5rem;
+    border: 1px solid var(--accent);
+    background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    letter-spacing: 0.04em;
+    line-height: 1.6;
+    color: var(--text);
+    text-align: center;
+  }
+
+  .transmission-signals {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .transmission-signals__link {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .transmission-signals__link:hover {
+    color: var(--accent);
+    text-decoration: none;
+  }
+</style>
+
+<script>
+  function initTransmissionForm() {
+    const form = document.getElementById('transmission-form') as HTMLFormElement | null;
+    const confirmation = document.getElementById('transmission-confirmation');
+
+    if (!form || !confirmation) return;
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const submitButton = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+      submitButton?.setAttribute('disabled', 'true');
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+
+        if (response.ok) {
+          form.hidden = true;
+          confirmation.hidden = false;
+        } else {
+          submitButton?.removeAttribute('disabled');
+        }
+      } catch {
+        submitButton?.removeAttribute('disabled');
+      }
+    });
+  }
+
+  initTransmissionForm();
+  document.addEventListener('astro:page-load', initTransmissionForm);
+</script>

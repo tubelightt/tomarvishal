@@ -1,46 +1,54 @@
-# Astro Starter Kit: Basics
+# Vishalverse
 
-```sh
-npm create astro@latest -- --template basics
+A personal site built as a solar system. Each planet is a section of the internet presence — work, writing, interests, contact. Built with Astro, deployed to GitHub Pages at [tomarvishal.dpdns.org](https://tomarvishal.dpdns.org).
+
+---
+
+## Run locally
+
+```bash
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Opens at `localhost:4321`.
 
-## 🚀 Project Structure
+---
 
-Inside of your Astro project, you'll see the following folders and files:
+## Add content
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+All pages live in `src/pages/`. Edit any `.astro` file directly, or create `.md` files inside `src/content/` and import them into the relevant page.
+
+---
+
+## Add photos
+
+Drop image files into `public/assets/photos/`. The code already has `<!-- PHOTO: -->` comments marking every image slot — find the comment, update the `src` attribute to `/assets/photos/yourfile.jpg`. GIFs go in `public/assets/gifs/`.
+
+---
+
+## Deploy
+
+Push to `main`. GitHub Actions builds and deploys automatically. Workflow config is at `.github/workflows/deploy.yml`. No manual steps needed after the first setup.
+
+**First-time GitHub Pages setup (one-time):**
+1. Go to repo Settings → Pages
+2. Set source to **GitHub Actions**
+3. The custom domain `tomarvishal.dpdns.org` is handled by `public/CNAME`
+
+---
+
+## Structure
+
 ```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+src/
+  pages/       ← all 8 planet pages + hidden pages
+  components/  ← shared components (PlanetPage, ContentCard, etc.)
+  layouts/     ← base layout
+  content/     ← markdown content files (add here)
+public/
+  assets/
+    photos/    ← drop images here
+    gifs/      ← drop gifs here
+  CNAME        ← custom domain
+```

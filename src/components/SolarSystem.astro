@@ -1,0 +1,121 @@
+---
+import Planet from './Planet.astro';
+
+const planets = [
+  { name: 'ME', href: '/me', radius: 95, duration: 18, delay: 0, color: '#F5C542' },
+  { name: 'WORK', href: '/work', radius: 125, duration: 22, delay: -3, color: '#6EC6FF' },
+  { name: 'RABBIT HOLES', href: '/rabbit-holes', radius: 155, duration: 26, delay: -7, color: '#C77DFF' },
+  { name: 'INSIDE MY HEAD', href: '/inside-my-head', radius: 185, duration: 20, delay: -11, color: '#FF8FAB' },
+  { name: 'RECOMMENDATIONS', href: '/recommendations', radius: 215, duration: 28, delay: -5, color: '#7DFFB3' },
+  { name: 'MISTAKES', href: '/mistakes', radius: 245, duration: 24, delay: -15, color: '#FF9F6B' },
+  { name: 'UNFINISHED IDEAS', href: '/unfinished', radius: 275, duration: 30, delay: -9, color: '#A8B4FF' },
+  { name: 'TRANSMISSION CENTER', href: '/transmission', radius: 305, duration: 32, delay: -19, color: '#F5F0E8' },
+];
+---
+
+<section id="solar-system" class="solar-system" aria-label="Vishalverse navigation">
+  <div class="solar-system__stage">
+    <h1 class="solar-system__title">VISHALVERSE</h1>
+
+    <div class="solar-system__orbits" aria-hidden="true">
+      {planets.map((planet) => (
+        <Planet {...planet} />
+      ))}
+    </div>
+
+    <nav class="solar-system__list" aria-label="Planet list">
+      {planets.map((planet) => (
+        <Planet {...planet} />
+      ))}
+    </nav>
+  </div>
+</section>
+
+<style>
+  .solar-system {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+
+  .solar-system.is-visible {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .solar-system__stage {
+    position: relative;
+    width: min(92vw, 44rem);
+    aspect-ratio: 1;
+  }
+
+  .solar-system__title {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 10;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    letter-spacing: 0.12em;
+    color: #f5f0e8;
+    text-align: center;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .solar-system__orbits {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .solar-system__orbits :global(.planet) {
+    pointer-events: auto;
+  }
+
+  .solar-system__list {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    .solar-system {
+      padding: 3rem 1.25rem;
+    }
+
+    .solar-system__stage {
+      width: 100%;
+      aspect-ratio: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .solar-system__title {
+      position: static;
+      transform: none;
+    }
+
+    .solar-system__orbits {
+      display: none;
+    }
+
+    .solar-system__list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      width: 100%;
+      max-width: 22rem;
+      pointer-events: auto;
+    }
+  }
+</style>
